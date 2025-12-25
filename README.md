@@ -34,3 +34,31 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Auth (Signup / Login) & MongoDB
+
+This project includes example `signup` and `login` pages using Material UI and simple API routes that save users to MongoDB.
+
+- Install dependencies:
+
+```bash
+npm install
+```
+
+- Required environment variable:
+
+Create a `.env.local` (or set environment variables) with:
+
+```
+MONGODB_URI="your-mongodb-connection-string"
+```
+
+- Run dev server:
+
+```bash
+npm run dev
+```
+
+Notes:
+- The API currently returns a simple success payload; for production add secure sessions or JWTs and more validation.
+- Passwords are hashed with `bcryptjs` before saving.
