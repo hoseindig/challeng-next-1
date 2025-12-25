@@ -8,12 +8,17 @@ import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
 import Avatar from "@mui/material/Avatar";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+// ۱. ایمپورت کردن useRouter
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+
+  // ۲. مقداردهی router
+  const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -25,11 +30,21 @@ export default function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
+
       const data = await res.json();
+
       if (!res.ok) throw new Error(data?.error || "Login failed");
-      setMessage("Login successful");
-    } catch (err: any) {
-      setMessage(err.message);
+
+      setMessage("Login successful! Redirecting...");
+
+      // ۳. هدایت کاربر به صفحه مقصد (مثلاً داشبورد یا صفحه اصلی)
+      // می‌توانید از یک setTimeout کوچک استفاده کنید تا کاربر پیام موفقیت را ببیند
+      setTimeout(() => {
+        router.push("/dashboard-client");
+      }, 1000);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setMessage(msg);
     } finally {
       setLoading(false);
     }
@@ -82,7 +97,7 @@ export default function LoginPage() {
           {message && (
             <Typography
               color={message.includes("successful") ? "success.main" : "error"}
-              sx={{ mt: 1 }}
+              sx={{ mt: 1, textAlign: "center" }}
             >
               {message}
             </Typography>

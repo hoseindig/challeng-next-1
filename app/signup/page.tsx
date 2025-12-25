@@ -35,8 +35,9 @@ export default function SignupPage() {
       setName("");
       setEmail("");
       setPassword("");
-    } catch (err: any) {
-      setMessage(err.message);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setMessage(msg);
     } finally {
       setLoading(false);
     }

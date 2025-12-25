@@ -62,3 +62,36 @@ npm run dev
 Notes:
 - The API currently returns a simple success payload; for production add secure sessions or JWTs and more validation.
 - Passwords are hashed with `bcryptjs` before saving.
+
+## Dashboard & Analytics
+
+Two dashboard implementations are provided to demonstrate both approaches:
+
+- **Server Component Dashboard**: [/dashboard-server](http://localhost:3000/dashboard-server)
+  - Data fetched server-side at request time
+  - No hydration issues, SEO-friendly
+  - Use `async/await` and direct database access
+
+- **Client Component Dashboard**: [/dashboard-client](http://localhost:3000/dashboard-client)
+  - Data fetched on client mount with useEffect
+  - Interactive charts using Recharts
+  - Loading states and error handling
+
+Both dashboards display:
+- 📈 **Line Chart** - Trend over time
+- 🥧 **Circle Chart (Pie)** - Data distribution
+- 🍩 **Donut Chart** - Segmented data
+- 📊 **Bar Chart** - Comparative values
+
+To populate dashboards with sample data:
+```bash
+# POST to seed endpoint (from browser or curl)
+curl -X POST http://localhost:3000/api/analytics/seed
+
+# Or click "Seed Data" button in the dashboard UI
+```
+
+Data is stored in MongoDB with fields:
+- `lineChartValue`, `pieChartValue`, `donutChartValue`, `barChartValue`
+- `label` (e.g., "Jan 2025"), `category`, `date`
+
