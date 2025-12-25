@@ -8,6 +8,9 @@ import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
 import Avatar from "@mui/material/Avatar";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import Grid from "@mui/material/Grid";
+import NextLink from "next/link";
+import Link from "@mui/material/Link";
 
 export default function SignupPage() {
   const [name, setName] = useState("");
@@ -41,7 +44,14 @@ export default function SignupPage() {
 
   return (
     <Container maxWidth="xs">
-      <Box sx={{ mt: 8, display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <Box
+        sx={{
+          mt: 8,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
         <Avatar sx={{ m: 1, bgcolor: "primary.main" }}>
           <LockOutlinedIcon />
         </Avatar>
@@ -49,14 +59,58 @@ export default function SignupPage() {
           Sign up
         </Typography>
         <Box component="form" onSubmit={handleSubmit} sx={{ mt: 1 }}>
-          <TextField margin="normal" required fullWidth label="Full Name" value={name} onChange={(e) => setName(e.target.value)} />
-          <TextField margin="normal" required fullWidth label="Email Address" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <TextField margin="normal" required fullWidth label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <Button type="submit" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }} disabled={loading}>
+          <TextField
+            margin="normal"
+            required
+            fullWidth
+            label="Full Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+          <TextField
+            margin="normal"
+            required
+            fullWidth
+            label="Email Address"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <TextField
+            margin="normal"
+            required
+            fullWidth
+            label="Password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <Button
+            type="submit"
+            fullWidth
+            variant="contained"
+            sx={{ mt: 3, mb: 2 }}
+            disabled={loading}
+          >
             {loading ? "Creating..." : "Sign Up"}
           </Button>
+          <Grid container justifyContent="flex-end">
+            <Grid item>
+              <Link
+                component={NextLink}
+                href="/login"
+                variant="body2"
+                sx={{ textDecoration: "none" }}
+              >
+                {"قبلاً ثبت‌نام کرده‌اید؟ وارد شوید"}
+              </Link>
+            </Grid>
+          </Grid>
           {message && (
-            <Typography color={message.includes("success") ? "success.main" : "error"} sx={{ mt: 1 }}>
+            <Typography
+              color={message.includes("success") ? "success.main" : "error"}
+              sx={{ mt: 1 }}
+            >
               {message}
             </Typography>
           )}
